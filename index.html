@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Little Surprise ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #000;
+  color: white;
+  font-family: monospace;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#matrix {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px 8px;
+}
+
+h1 {
+  color: #ff65b5;
+  text-shadow: 0 0 15px #ff168f;
+}
+
+.intro {
+  color: #00ff88;
+  font-size: 14px;
+}
+
+button {
+  background: #000;
+  border: 1px solid #00ff88;
+  color: #00ff88;
+  padding: 15px 24px;
+  border-radius: 30px;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 0 15px #00ff88;
+  margin: 20px;
+}
+
+button:hover {
+  background: #00ff88;
+  color: black;
+}
+
+#art {
+  display: none;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 8px 0;
+}
+
+.line {
+  white-space: pre;
+  height: 1em;
+  line-height: 1;
+  font-size: clamp(3px, 0.85vw, 7px);
+  animation: appear 0.5s ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#message {
+  display: none;
+  color: #ff70bd;
+  text-shadow: 0 0 18px #ff168f;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 8px pink; }
+  to { text-shadow: 0 0 25px #ff168f; }
+}
+
+#photo { display: none; }
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<main>
+  <h1>❤️ A SECRET FOR YOU ❤️</h1>
+
+  <p class="intro">
+    A special person has been detected...
+  </p>
+
+  <button id="open">
+    OPEN YOUR SURPRISE 💚
+  </button>
+
+  <div id="art"></div>
+
+  <div id="message">
+    <h1>I LOVE YOU ❤️</h1>
+    <p>You make my world more beautiful.</p>
+    <p>Forever my favourite person. 💗</p>
+  </div>
+</main>
+
+<img id="photo" src="photo.jpg" alt="">
+
+<script>
+// MATRIX RAIN
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+let drops = [];
+let w, h;
+
+function resize() {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+  drops = Array(Math.ceil(w / 16)).fill(1);
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+const symbols = "01アイウエオカキクケコ";
+
+function rain() {
+  ctx.fillStyle = "rgba(0,0,0,0.09)";
+  ctx.fillRect(0,0,w,h);
+  ctx.fillStyle = "#00ff66";
+  ctx.font = "15px monospace";
+
+  drops.forEach((y,i) => {
+    ctx.fillText(
+      symbols[Math.floor(Math.random()*symbols.length)],
+      i*16, y*16
+    );
+
+    if (y*16 > h && Math.random() > 0.975)
+      drops[i] = 0;
+
+    drops[i]++;
+  });
+}
+
+setInterval(rain, 45);
+
+// PHOTO TO COLOURFUL ASCII
+const photo = document.getElementById("photo");
+const art = document.getElementById("art");
+const message = document.getElementById("message");
+
+const chars = " .,:;irsXA253hMHGS#9B@";
+
+let ready = false;
+
+function makeArt() {
+  if (!photo.naturalWidth) return;
+
+  const columns = 100;
+  const rows = Math.max(1, Math.round(
+    columns * photo.naturalHeight /
+    photo.naturalWidth * 0.55
+  ));
+
+  const c = document.createElement("canvas");
+  c.width = columns;
+  c.height = rows;
+
+  const context = c.getContext("2d");
+  context.drawImage(photo, 0, 0, columns, rows);
+
+  const pixels = context.getImageData(
+    0, 0, columns, rows
+  ).data;
+
+  let html = "";
+
+  for (let y = 0; y < rows; y++) {
+    let line = "";
+
+    for (let x = 0; x < columns; x++) {
+      const i = (y * columns + x) * 4;
+
+      const r = pixels[i];
+      const g = pixels[i+1];
+      const b = pixels[i+2];
+
+      const brightness =
+        0.299*r + 0.587*g + 0.114*b;
+
+      const index = Math.floor(
+        brightness / 256 * chars.length
+      );
+
+      const ch = chars[index];
+
+      if (ch === " ") {
+        line += " ";
+      } else {
+        line += `<span style="color:rgb(${r},${g},${b})">${ch}</span>`;
+      }
+    }
+
+    html += `<div class="line" style="animation-delay:${y*0.012}s">${line}</div>`;
+  }
+
+  art.innerHTML = html;
+  ready = true;
+}
+
+if (photo.complete && photo.naturalWidth) {
+  makeArt();
+} else {
+  photo.addEventListener("load", makeArt);
+}
+
+document.getElementById("open").addEventListener("click", () => {
+  if (!ready) {
+    alert("Please wait while your picture loads!");
+    return;
+  }
+
+  document.getElementById("open").style.display = "none";
+  art.style.display = "block";
+  message.style.display = "block";
+});
+</script>
+
+</body>
+</html>

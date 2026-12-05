@@ -3,25 +3,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#030508">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A Little Surprise ❤️</title>
 
-<meta property="og:title" content="A Little Surprise ❤️">
-<meta property="og:description" content="Someone has a little surprise for you. Open it!">
-
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  background: #030508;
+  background: #000;
   color: white;
   font-family: monospace;
+  min-height: 100vh;
   overflow-x: hidden;
 }
 
@@ -31,173 +24,80 @@ body {
   width: 100%;
   height: 100%;
   z-index: 0;
-  pointer-events: none;
 }
 
 main {
   position: relative;
   z-index: 1;
-  min-height: 100svh;
-  width: 100%;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 35px 12px;
-}
-
-.intro {
-  color: #00ff91;
-  font-size: 12px;
-  letter-spacing: 2px;
-  text-shadow: 0 0 10px #00ff91;
+  padding: 25px 8px;
 }
 
 h1 {
-  color: #ff75c8;
-  font-size: clamp(22px, 5vw, 36px);
+  color: #ff65b5;
   text-shadow: 0 0 15px #ff168f;
-  margin: 12px 0;
 }
 
-.subtitle {
-  color: #d7d7d7;
-  font-size: 13px;
+.intro {
+  color: #00ff88;
+  font-size: 14px;
 }
 
 button {
-  background: rgba(0, 0, 0, 0.85);
-  border: 1px solid #00ff91;
-  color: #00ff91;
-  border-radius: 30px;
+  background: #000;
+  border: 1px solid #00ff88;
+  color: #00ff88;
   padding: 15px 24px;
-  font-size: 14px;
-  font-family: monospace;
-  margin: 25px 0;
+  border-radius: 30px;
+  font-size: 15px;
   cursor: pointer;
-  box-shadow: 0 0 18px #00ff9155;
+  box-shadow: 0 0 15px #00ff88;
+  margin: 20px;
 }
 
-button:active {
-  transform: scale(.96);
-}
-
-#loading {
-  display: none;
-  color: #00ff91;
-  font-size: 12px;
-  margin: 15px;
+button:hover {
+  background: #00ff88;
+  color: black;
 }
 
 #art {
   display: none;
-  width: 100%;
   max-width: 100%;
-  overflow: hidden;
-  margin: 15px auto;
-  padding: 5px 0;
-  text-align: center;
+  overflow-x: auto;
+  padding: 8px 0;
 }
 
-.ascii-line {
+.line {
   white-space: pre;
-  display: block;
-  width: max-content;
-  max-width: none;
-  margin: 0 auto;
-  font-family: "Courier New", monospace;
-  font-size: clamp(4px, 1.55vw, 8px);
-  font-weight: bold;
-  line-height: 1.08;
-  letter-spacing: 0;
-  animation: appear .5s ease both;
+  height: 1em;
+  line-height: 1;
+  font-size: clamp(3px, 0.85vw, 7px);
+  animation: appear 0.5s ease both;
 }
 
-.ascii-line span {
-  display: inline;
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 #message {
   display: none;
-  width: 100%;
-  animation: fadeIn 2s ease;
+  color: #ff70bd;
+  text-shadow: 0 0 18px #ff168f;
+  animation: glow 2s infinite alternate;
 }
 
-#message h1 {
-  color: #ff69b4;
-  text-shadow: 0 0 10px #ff1493,
-               0 0 25px #ff1493;
-  font-size: clamp(25px, 7vw, 42px);
+@keyframes glow {
+  from { text-shadow: 0 0 8px pink; }
+  to { text-shadow: 0 0 25px #ff168f; }
 }
 
-#message p {
-  color: #fff;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.heart {
-  color: #ff3d9a;
-  animation: beat 1s infinite;
-  display: inline-block;
-}
-
-#photo {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
-  left: -9999px;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-    filter: brightness(0);
-  }
-  to {
-    opacity: 1;
-    filter: brightness(1);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes beat {
-  50% {
-    transform: scale(1.35);
-  }
-}
-
-@media (max-width: 600px) {
-  main {
-    padding: 25px 5px;
-  }
-
-  .ascii-line {
-    font-size: clamp(4px, 1.55vw, 6px);
-    line-height: 1.05;
-  }
-
-  .intro {
-    font-size: 10px;
-  }
-
-  #art {
-    margin: 10px auto;
-  }
-}
+#photo { display: none; }
 </style>
 </head>
 
@@ -205,265 +105,148 @@ button:active {
 
 <canvas id="matrix"></canvas>
 
-<img id="photo" src="photo.jpg" alt="">
-
 <main>
+  <h1>❤️ A SECRET FOR YOU ❤️</h1>
 
-  <div id="introScreen">
-    <p class="intro">SYSTEM INITIALIZED...</p>
+  <p class="intro">
+    A special person has been detected...
+  </p>
 
-    <h1>A SECRET FOR YOU ❤️</h1>
-
-    <p class="subtitle">
-      Someone special has sent you a message.
-    </p>
-
-    <button id="openButton">
-      OPEN YOUR SURPRISE 💚
-    </button>
-
-    <p class="intro">
-      [ CLICK TO UNLOCK ]
-    </p>
-  </div>
-
-  <p id="loading">GENERATING YOUR SPECIAL MEMORY...</p>
+  <button id="open">
+    OPEN YOUR SURPRISE 💚
+  </button>
 
   <div id="art"></div>
 
   <div id="message">
-    <h1>I LOVE YOU <span class="heart">❤️</span></h1>
-
-    <p>
-      You are my favourite person.<br>
-      You make my world beautiful.<br>
-      And I'm so lucky to have you. 💗
-    </p>
-
-    <p style="color:#00ff91">
-      [ END OF TRANSMISSION ]
-    </p>
+    <h1>I LOVE YOU ❤️</h1>
+    <p>You make my world more beautiful.</p>
+    <p>Forever my favourite person. 💗</p>
   </div>
-
 </main>
 
+<img id="photo" src="photo.jpg" alt="">
+
 <script>
-
-// MATRIX RAIN EFFECT
-
+// MATRIX RAIN
 const canvas = document.getElementById("matrix");
 const ctx = canvas.getContext("2d");
 
-let width, height, drops;
+let drops = [];
+let w, h;
+
+function resize() {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+  drops = Array(Math.ceil(w / 16)).fill(1);
+}
+
+resize();
+window.addEventListener("resize", resize);
 
 const symbols = "01アイウエオカキクケコ";
 
-function resizeMatrix() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-  width = window.innerWidth;
-  height = window.innerHeight;
-
-  canvas.width = width * dpr;
-  canvas.height = height * dpr;
-
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-  drops = Array(Math.ceil(width / 16)).fill(1);
-}
-
-resizeMatrix();
-
-window.addEventListener("resize", resizeMatrix);
-
-function drawMatrix() {
-  ctx.fillStyle = "rgba(0, 0, 0, 0.10)";
-  ctx.fillRect(0, 0, width, height);
-
+function rain() {
+  ctx.fillStyle = "rgba(0,0,0,0.09)";
+  ctx.fillRect(0,0,w,h);
   ctx.fillStyle = "#00ff66";
   ctx.font = "15px monospace";
 
-  drops.forEach((y, i) => {
-    const char = symbols[
-      Math.floor(Math.random() * symbols.length)
-    ];
+  drops.forEach((y,i) => {
+    ctx.fillText(
+      symbols[Math.floor(Math.random()*symbols.length)],
+      i*16, y*16
+    );
 
-    ctx.fillText(char, i * 16, y * 16);
-
-    if (y * 16 > height && Math.random() > 0.975) {
+    if (y*16 > h && Math.random() > 0.975)
       drops[i] = 0;
-    }
 
     drops[i]++;
   });
 }
 
-setInterval(drawMatrix, 45);
+setInterval(rain, 45);
 
-
-// PHOTO TO COLOURFUL ASCII ART
-
+// PHOTO TO COLOURFUL ASCII
 const photo = document.getElementById("photo");
 const art = document.getElementById("art");
-const loading = document.getElementById("loading");
+const message = document.getElementById("message");
+
+const chars = " .,:;irsXA253hMHGS#9B@";
 
 let ready = false;
-let generated = false;
 
 function makeArt() {
+  if (!photo.naturalWidth) return;
 
-  if (generated || !photo.naturalWidth) return;
+  const columns = 100;
+  const rows = Math.max(1, Math.round(
+    columns * photo.naturalHeight /
+    photo.naturalWidth * 0.55
+  ));
 
-  generated = true;
+  const c = document.createElement("canvas");
+  c.width = columns;
+  c.height = rows;
 
-  const mobile = window.innerWidth < 600;
-
-  // More detail on larger screens
-  const columns = mobile ? 100 : 150;
-
-  const rows = Math.max(
-    1,
-    Math.round(
-      columns *
-      photo.naturalHeight /
-      photo.naturalWidth *
-      0.60
-    )
-  );
-
-  const canvas = document.createElement("canvas");
-
-  canvas.width = columns;
-  canvas.height = rows;
-
-  const context = canvas.getContext("2d");
-
-  context.drawImage(
-    photo,
-    0,
-    0,
-    columns,
-    rows
-  );
+  const context = c.getContext("2d");
+  context.drawImage(photo, 0, 0, columns, rows);
 
   const pixels = context.getImageData(
-    0,
-    0,
-    columns,
-    rows
+    0, 0, columns, rows
   ).data;
 
-  // Dark characters to bright characters
-  const characters = "@%#*+=-:. ";
-
-  let allLines = [];
+  let html = "";
 
   for (let y = 0; y < rows; y++) {
-
     let line = "";
 
     for (let x = 0; x < columns; x++) {
-
       const i = (y * columns + x) * 4;
 
-      let r = pixels[i];
-      let g = pixels[i + 1];
-      let b = pixels[i + 2];
+      const r = pixels[i];
+      const g = pixels[i+1];
+      const b = pixels[i+2];
 
       const brightness =
-        0.299 * r +
-        0.587 * g +
-        0.114 * b;
+        0.299*r + 0.587*g + 0.114*b;
 
-      const index = Math.min(
-        characters.length - 1,
-        Math.floor(
-          brightness / 256 * characters.length
-        )
+      const index = Math.floor(
+        brightness / 256 * chars.length
       );
 
-      const character = characters[index];
+      const ch = chars[index];
 
-      if (character === " ") {
+      if (ch === " ") {
         line += " ";
       } else {
-
-        // Slightly boost the colours
-        const max = Math.max(r, g, b);
-
-        if (max > 0) {
-          const boost = Math.min(1.2, 255 / max);
-
-          r = Math.min(255, Math.round(r * boost));
-          g = Math.min(255, Math.round(g * boost));
-          b = Math.min(255, Math.round(b * boost));
-        }
-
-        line +=
-          `<span style="color:rgb(${r},${g},${b})">` +
-          character +
-          `</span>`;
+        line += `<span style="color:rgb(${r},${g},${b})">${ch}</span>`;
       }
     }
 
-    allLines.push(line);
+    html += `<div class="line" style="animation-delay:${y*0.012}s">${line}</div>`;
   }
 
-  // Build the portrait
-  art.innerHTML = allLines.map(
-    (line, index) =>
-      `<div class="ascii-line" style="animation-delay:${Math.min(index * 0.009, 2)}s">${line}</div>`
-  ).join("");
-
+  art.innerHTML = html;
   ready = true;
-  loading.style.display = "none";
 }
 
-
-// LOAD THE PHOTOGRAPH
-
-function loadPhoto() {
-
-  if (photo.complete && photo.naturalWidth > 0) {
-    makeArt();
-  } else {
-    photo.addEventListener("load", makeArt, { once: true });
-
-    photo.addEventListener("error", () => {
-      loading.textContent =
-        "PHOTO NOT FOUND. Please check photo.jpg";
-    }, { once: true });
-  }
+if (photo.complete && photo.naturalWidth) {
+  makeArt();
+} else {
+  photo.addEventListener("load", makeArt);
 }
 
-loadPhoto();
-
-
-// OPEN THE SURPRISE
-
-document.getElementById("openButton")
-.addEventListener("click", () => {
-
+document.getElementById("open").addEventListener("click", () => {
   if (!ready) {
-    loading.style.display = "block";
-    loading.textContent =
-      "PLEASE WAIT, PREPARING YOUR SURPRISE...";
+    alert("Please wait while your picture loads!");
     return;
   }
 
-  document.getElementById("introScreen").style.display = "none";
-
+  document.getElementById("open").style.display = "none";
   art.style.display = "block";
-
-  document.getElementById("message").style.display = "block";
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-
+  message.style.display = "block";
 });
-
 </script>
 
 </body>

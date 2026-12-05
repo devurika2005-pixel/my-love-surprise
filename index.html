@@ -128,7 +128,7 @@ button:hover {
   </div>
 </main>
 
-<img id="photo" src="photo.jpg" alt="">
+<img id="photo" alt="" hidden>
 
 <script>
 // MATRIX RAIN
@@ -172,6 +172,7 @@ setInterval(rain, 45);
 
 // PHOTO TO COLOURFUL ASCII
 const photo = document.getElementById("photo");
+photo.src = "photo.jpg";  
 const art = document.getElementById("art");
 const message = document.getElementById("message");
 
